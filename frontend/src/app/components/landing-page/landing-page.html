@@ -1,0 +1,369 @@
+<div class="landing-page" [class.dark-mode]="darkMode">
+
+  <!-- Navigation -->
+  <nav class="navbar">
+
+    <div class="logo-section">
+      <div class="logo">EM</div>
+      <span class="brand-name">
+        Employee<span>MS</span>
+      </span>
+    </div>
+
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#technology">Technology</a>
+
+      <a
+        routerLink="/dashboard"
+        class="nav-dashboard-button">
+        Open Dashboard
+      </a>
+
+      <button
+        type="button"
+        class="theme-button"
+        (click)="toggleDarkMode()">
+
+        <span *ngIf="!darkMode">🌙</span>
+        <span *ngIf="darkMode">☀️</span>
+
+      </button>
+    </div>
+
+  </nav>
+
+
+  <!-- Hero Section -->
+  <section class="hero">
+
+    <div class="hero-badge">
+      <span class="status-dot"></span>
+      Full-Stack Application
+    </div>
+
+    <h1>
+      Employee Management
+      <span>Made Simple.</span>
+    </h1>
+
+    <p class="hero-description">
+      A modern full-stack employee management system built with
+      Angular, Spring Boot, Java and MySQL. Manage employees,
+      search records, sort data and keep everything organized
+      from one dashboard.
+    </p>
+
+
+    <!-- Hero Buttons -->
+    <div class="hero-buttons">
+
+      <a
+        routerLink="/dashboard"
+        class="primary-button">
+
+        Open Employee Dashboard
+        <span>→</span>
+
+      </a>
+
+      <a
+        href="#features"
+        class="secondary-button">
+
+        Explore Features
+
+      </a>
+
+    </div>
+
+
+    <!-- Technology highlights -->
+    <div class="tech-highlights">
+
+      <div class="tech-item">
+        <strong>CRUD</strong>
+        <span>OPERATIONS</span>
+      </div>
+
+      <div class="tech-divider"></div>
+
+      <div class="tech-item">
+        <strong>REST</strong>
+        <span>API</span>
+      </div>
+
+      <div class="tech-divider"></div>
+
+      <div class="tech-item">
+        <strong>MySQL</strong>
+        <span>DATABASE</span>
+      </div>
+
+    </div>
+
+
+    <!-- Dashboard Preview -->
+    <div class="dashboard-preview">
+
+      <div class="preview-header">
+
+        <div class="preview-dots">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+
+        <span>Employee Dashboard</span>
+
+      </div>
+
+
+      <div class="preview-content">
+
+        <div class="preview-card">
+          <div class="preview-icon">👥</div>
+          <div>
+            <small>Employees</small>
+            <strong>24</strong>
+          </div>
+        </div>
+
+        <div class="preview-card">
+          <div class="preview-icon">💰</div>
+          <div>
+            <small>Avg. Salary</small>
+            <strong>₹52K</strong>
+          </div>
+        </div>
+
+
+        <div class="preview-table">
+
+          <div class="preview-row preview-heading">
+            <span>ID</span>
+            <span>Employee</span>
+            <span>Department</span>
+            <span>Salary</span>
+          </div>
+
+          <div class="preview-row">
+            <span>#01</span>
+            <span>Rahul Kumar</span>
+            <span>IT</span>
+            <span>₹50,000</span>
+          </div>
+
+          <div class="preview-row">
+            <span>#02</span>
+            <span>Priya Sharma</span>
+            <span>HR</span>
+            <span>₹45,000</span>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- Features -->
+  <section
+    id="features"
+    class="features-section">
+
+    <div class="section-heading">
+
+      <span>FEATURES</span>
+
+      <h2>
+        Everything you need to manage employees
+      </h2>
+
+      <p>
+        A complete employee management workflow with
+        a clean and responsive interface.
+      </p>
+
+    </div>
+
+
+    <div class="features-grid">
+
+      <div class="feature-card">
+
+        <div class="feature-icon">👤</div>
+
+        <h3>Employee Management</h3>
+
+        <p>
+          Add, view, edit and delete employee records
+          through an easy-to-use interface.
+        </p>
+
+      </div>
+
+
+      <div class="feature-card">
+
+        <div class="feature-icon">🔍</div>
+
+        <h3>Search & Sort</h3>
+
+        <p>
+          Quickly find employees and organize records
+          using search and sorting functionality.
+        </p>
+
+      </div>
+
+
+      <div class="feature-card">
+
+        <div class="feature-icon">📄</div>
+
+        <h3>Pagination</h3>
+
+        <p>
+          Efficiently browse employee records with
+          paginated data presentation.
+        </p>
+
+      </div>
+
+
+      <div class="feature-card">
+
+        <div class="feature-icon">✅</div>
+
+        <h3>Validation</h3>
+
+        <p>
+          Form validation and backend exception handling
+          help maintain reliable employee data.
+        </p>
+
+      </div>
+
+
+      <div class="feature-card">
+
+        <div class="feature-icon">🌙</div>
+
+        <h3>Dark Mode</h3>
+
+        <p>
+          Switch between light and dark themes for
+          a comfortable user experience.
+        </p>
+
+      </div>
+
+
+      <div class="feature-card">
+
+        <div class="feature-icon">🔗</div>
+
+        <h3>REST API</h3>
+
+        <p>
+          Angular communicates with the Spring Boot
+          backend through RESTful APIs.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- Technology -->
+  <section
+    id="technology"
+    class="technology-section">
+
+    <div class="section-heading">
+
+      <span>TECHNOLOGY</span>
+
+      <h2>
+        Built with modern technologies
+      </h2>
+
+    </div>
+
+
+    <div class="technology-grid">
+
+      <div class="technology-card">
+        <strong>Angular</strong>
+        <span>Frontend</span>
+      </div>
+
+      <div class="technology-card">
+        <strong>Spring Boot</strong>
+        <span>Backend</span>
+      </div>
+
+      <div class="technology-card">
+        <strong>Java</strong>
+        <span>Programming</span>
+      </div>
+
+      <div class="technology-card">
+        <strong>MySQL</strong>
+        <span>Database</span>
+      </div>
+
+      <div class="technology-card">
+        <strong>REST API</strong>
+        <span>Communication</span>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- CTA -->
+  <section class="cta-section">
+
+    <h2>
+      Ready to manage your employees?
+    </h2>
+
+    <p>
+      Explore the employee management dashboard.
+    </p>
+
+    <a
+      routerLink="/dashboard"
+      class="primary-button">
+
+      Open Dashboard
+      <span>→</span>
+
+    </a>
+
+  </section>
+
+
+  <!-- Footer -->
+  <footer>
+
+    <div>
+      <strong>EmployeeMS</strong>
+      <span>Employee Management System</span>
+    </div>
+
+    <p>
+      Built with Angular, Spring Boot, Java & MySQL
+    </p>
+
+  </footer>
+
+</div>

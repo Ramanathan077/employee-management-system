@@ -1,0 +1,991 @@
+<div
+  class="employee-container"
+  [class.dark-mode]="darkMode">
+
+
+  <!-- ==========================================
+       HEADER
+       ========================================== -->
+
+  <div class="page-header">
+
+    <div>
+
+      <p class="eyebrow">
+        MANAGEMENT DASHBOARD
+      </p>
+
+      <h1>
+        Employee Management System
+      </h1>
+
+      <p class="subtitle">
+        Manage your organization's employees
+        efficiently from one place.
+      </p>
+
+    </div>
+
+
+    <button
+      type="button"
+      class="theme-button"
+      (click)="toggleDarkMode()">
+
+      <span *ngIf="!darkMode">
+        🌙
+      </span>
+
+      <span *ngIf="darkMode">
+        ☀️
+      </span>
+
+      {{ darkMode ? 'Light Mode' : 'Dark Mode' }}
+
+    </button>
+
+  </div>
+
+
+  <!-- ==========================================
+       SUCCESS MESSAGE
+       ========================================== -->
+
+  <div
+    class="alert success-alert"
+    *ngIf="successMessage">
+
+    <span class="alert-icon">
+      ✓
+    </span>
+
+    <span>
+      {{ successMessage }}
+    </span>
+
+  </div>
+
+
+  <!-- ==========================================
+       ERROR MESSAGE
+       ========================================== -->
+
+  <div
+    class="alert error-alert"
+    *ngIf="errorMessage">
+
+    <span class="alert-icon">
+      !
+    </span>
+
+    <span>
+      {{ errorMessage }}
+    </span>
+
+    <button
+      type="button"
+      class="alert-close"
+      (click)="errorMessage = ''">
+
+      ×
+
+    </button>
+
+  </div>
+
+
+  <!-- ==========================================
+       DASHBOARD
+       ========================================== -->
+
+  <div class="dashboard-container">
+
+
+    <!-- Total Employees -->
+
+    <div class="dashboard-card">
+
+      <div class="card-icon">
+        👥
+      </div>
+
+      <div class="card-content">
+
+        <p class="card-title">
+          Total Employees
+        </p>
+
+        <p class="card-value">
+          {{ totalEmployees }}
+        </p>
+
+      </div>
+
+    </div>
+
+
+    <!-- Total Salary -->
+
+    <div class="dashboard-card">
+
+      <div class="card-icon">
+        💰
+      </div>
+
+      <div class="card-content">
+
+        <p class="card-title">
+          Total Salary
+        </p>
+
+        <p class="card-value">
+          ₹{{ totalSalary | number:'1.0-0' }}
+        </p>
+
+      </div>
+
+    </div>
+
+
+    <!-- Average Salary -->
+
+    <div class="dashboard-card">
+
+      <div class="card-icon">
+        📊
+      </div>
+
+      <div class="card-content">
+
+        <p class="card-title">
+          Average Salary
+        </p>
+
+        <p class="card-value">
+          ₹{{ averageSalary | number:'1.0-0' }}
+        </p>
+
+      </div>
+
+    </div>
+
+
+    <!-- Highest Salary -->
+
+    <div class="dashboard-card">
+
+      <div class="card-icon">
+        ⭐
+      </div>
+
+      <div class="card-content">
+
+        <p class="card-title">
+          Highest Salary
+        </p>
+
+        <p class="card-value">
+          ₹{{ highestSalary | number:'1.0-0' }}
+        </p>
+
+      </div>
+
+    </div>
+
+
+    <!-- Departments -->
+
+    <div class="dashboard-card">
+
+      <div class="card-icon">
+        🏢
+      </div>
+
+      <div class="card-content">
+
+        <p class="card-title">
+          Departments
+        </p>
+
+        <p class="card-value">
+          {{ totalDepartments }}
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ==========================================
+       ACTION BAR
+       ========================================== -->
+
+  <div class="action-bar">
+
+
+    <!-- Search -->
+
+    <div class="search-box">
+
+      <span class="search-icon">
+        🔍
+      </span>
+
+      <input
+        type="text"
+        placeholder="Search employees..."
+        [(ngModel)]="searchText"
+        (input)="searchEmployees()">
+
+      <button
+        type="button"
+        class="clear-search"
+        *ngIf="searchText"
+        (click)="searchText = ''; searchEmployees()">
+
+        ×
+
+      </button>
+
+    </div>
+
+
+    <!-- Add Employee -->
+
+    <button
+      type="button"
+      class="add-button"
+      (click)="showForm = !showForm"
+      *ngIf="!showForm">
+
+      <span>
+        +
+      </span>
+
+      Add Employee
+
+    </button>
+
+  </div>
+
+
+  <!-- ==========================================
+       EMPLOYEE FORM
+       ========================================== -->
+
+  <div
+    class="employee-form"
+    *ngIf="showForm">
+
+
+    <div class="form-header">
+
+      <div>
+
+        <p class="form-eyebrow">
+          {{ editMode ? 'UPDATE RECORD' : 'NEW RECORD' }}
+        </p>
+
+        <h2>
+          {{ editMode
+            ? 'Edit Employee'
+            : 'Add Employee' }}
+        </h2>
+
+      </div>
+
+    </div>
+
+
+    <form
+      #employeeForm="ngForm"
+      (ngSubmit)="
+        editMode
+          ? updateEmployee()
+          : addEmployee()
+      ">
+
+
+      <div class="form-grid">
+
+
+        <!-- First Name -->
+
+        <div class="form-field">
+
+          <label for="fname">
+            First Name
+          </label>
+
+          <input
+            id="fname"
+            type="text"
+            name="fname"
+            placeholder="Enter first name"
+            [(ngModel)]="newEmployee.fname"
+            required
+            minlength="2"
+            #fname="ngModel">
+
+          <div
+            class="field-error"
+            *ngIf="
+              fname.invalid &&
+              fname.touched
+            ">
+
+            <span
+              *ngIf="fname.errors?.['required']">
+
+              First name is required.
+
+            </span>
+
+            <span
+              *ngIf="fname.errors?.['minlength']">
+
+              Minimum 2 characters required.
+
+            </span>
+
+          </div>
+
+        </div>
+
+
+        <!-- Last Name -->
+
+        <div class="form-field">
+
+          <label for="lname">
+            Last Name
+          </label>
+
+          <input
+            id="lname"
+            type="text"
+            name="lname"
+            placeholder="Enter last name"
+            [(ngModel)]="newEmployee.lname"
+            required
+            minlength="2"
+            #lname="ngModel">
+
+          <div
+            class="field-error"
+            *ngIf="
+              lname.invalid &&
+              lname.touched
+            ">
+
+            <span
+              *ngIf="lname.errors?.['required']">
+
+              Last name is required.
+
+            </span>
+
+            <span
+              *ngIf="lname.errors?.['minlength']">
+
+              Minimum 2 characters required.
+
+            </span>
+
+          </div>
+
+        </div>
+
+
+        <!-- Email -->
+
+        <div class="form-field">
+
+          <label for="email">
+            Email
+          </label>
+
+          <input
+            id="email"
+            type="email"
+            name="email"
+            placeholder="employee@example.com"
+            [(ngModel)]="newEmployee.email"
+            required
+            email
+            #email="ngModel">
+
+          <div
+            class="field-error"
+            *ngIf="
+              email.invalid &&
+              email.touched
+            ">
+
+            <span
+              *ngIf="email.errors?.['required']">
+
+              Email is required.
+
+            </span>
+
+            <span
+              *ngIf="email.errors?.['email']">
+
+              Enter a valid email address.
+
+            </span>
+
+          </div>
+
+        </div>
+
+
+        <!-- Salary -->
+
+        <div class="form-field">
+
+          <label for="salary">
+            Salary
+          </label>
+
+          <input
+            id="salary"
+            type="number"
+            name="salary"
+            placeholder="Enter salary"
+            [(ngModel)]="newEmployee.salary"
+            required
+            min="1"
+            #salary="ngModel">
+
+          <div
+            class="field-error"
+            *ngIf="
+              salary.invalid &&
+              salary.touched
+            ">
+
+            <span
+              *ngIf="salary.errors?.['required']">
+
+              Salary is required.
+
+            </span>
+
+            <span
+              *ngIf="salary.errors?.['min']">
+
+              Salary must be greater than 0.
+
+            </span>
+
+          </div>
+
+        </div>
+
+
+        <!-- Department -->
+
+        <div class="form-field">
+
+          <label for="department">
+            Department
+          </label>
+
+          <input
+            id="department"
+            type="text"
+            name="department"
+            placeholder="e.g. Engineering"
+            [(ngModel)]="newEmployee.department"
+            required
+            #department="ngModel">
+
+          <div
+            class="field-error"
+            *ngIf="
+              department.invalid &&
+              department.touched
+            ">
+
+            Department is required.
+
+          </div>
+
+        </div>
+
+
+        <!-- Designation -->
+
+        <div class="form-field">
+
+          <label for="designation">
+            Designation
+          </label>
+
+          <input
+            id="designation"
+            type="text"
+            name="designation"
+            placeholder="e.g. Software Engineer"
+            [(ngModel)]="newEmployee.designation"
+            required
+            #designation="ngModel">
+
+          <div
+            class="field-error"
+            *ngIf="
+              designation.invalid &&
+              designation.touched
+            ">
+
+            Designation is required.
+
+          </div>
+
+        </div>
+
+
+        <!-- Joining Date -->
+
+        <div class="form-field">
+
+          <label for="joiningDate">
+            Joining Date
+          </label>
+
+          <input
+            id="joiningDate"
+            type="date"
+            name="joiningDate"
+            [(ngModel)]="newEmployee.joiningDate"
+            required
+            #joiningDate="ngModel">
+
+          <div
+            class="field-error"
+            *ngIf="
+              joiningDate.invalid &&
+              joiningDate.touched
+            ">
+
+            Joining date is required.
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- Form Buttons -->
+
+      <div class="form-buttons">
+
+        <button
+          type="submit"
+          class="save-button"
+          [disabled]="
+            employeeForm.invalid ||
+            isLoading
+          ">
+
+          <span
+            *ngIf="isLoading"
+            class="button-spinner">
+          </span>
+
+          {{
+            isLoading
+              ? 'Saving...'
+              : editMode
+                ? 'Update Employee'
+                : 'Save Employee'
+          }}
+
+        </button>
+
+
+        <button
+          type="button"
+          class="cancel-button"
+          (click)="cancelForm()"
+          [disabled]="isLoading">
+
+          Cancel
+
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+
+
+  <!-- ==========================================
+       TABLE SECTION
+       ========================================== -->
+
+  <div class="table-card">
+
+
+    <div class="table-header">
+
+      <div>
+
+        <h2>
+          Employees
+        </h2>
+
+        <p>
+          {{ filteredEmployees.length }}
+          employee{{ filteredEmployees.length === 1 ? '' : 's' }}
+          found
+        </p>
+
+      </div>
+
+
+      <div
+        class="loading-indicator"
+        *ngIf="isLoading">
+
+        <span class="loading-spinner">
+        </span>
+
+        Loading...
+
+      </div>
+
+    </div>
+
+
+    <!-- Loading -->
+
+    <div
+      class="loading-state"
+      *ngIf="
+        isLoading &&
+        employees.length === 0
+      ">
+
+      <span class="large-spinner">
+      </span>
+
+      <p>
+        Loading employees...
+      </p>
+
+    </div>
+
+
+    <!-- Table -->
+
+    <div
+      class="table-wrapper"
+      *ngIf="
+        !isLoading ||
+        employees.length > 0
+      ">
+
+      <table>
+
+        <thead>
+
+          <tr>
+
+            <th
+              class="sortable"
+              (click)="sortEmployees('id')">
+
+              ID
+
+              <span>
+                {{ getSortIcon('id') }}
+              </span>
+
+            </th>
+
+            <th
+              class="sortable"
+              (click)="sortEmployees('fname')">
+
+              First Name
+
+              <span>
+                {{ getSortIcon('fname') }}
+              </span>
+
+            </th>
+
+            <th
+              class="sortable"
+              (click)="sortEmployees('lname')">
+
+              Last Name
+
+              <span>
+                {{ getSortIcon('lname') }}
+              </span>
+
+            </th>
+
+            <th
+              class="sortable"
+              (click)="sortEmployees('email')">
+
+              Email
+
+              <span>
+                {{ getSortIcon('email') }}
+              </span>
+
+            </th>
+
+            <th
+              class="sortable"
+              (click)="sortEmployees('salary')">
+
+              Salary
+
+              <span>
+                {{ getSortIcon('salary') }}
+              </span>
+
+            </th>
+
+            <th
+              class="sortable"
+              (click)="sortEmployees('department')">
+
+              Department
+
+              <span>
+                {{ getSortIcon('department') }}
+              </span>
+
+            </th>
+
+            <th
+              class="sortable"
+              (click)="sortEmployees('designation')">
+
+              Designation
+
+              <span>
+                {{ getSortIcon('designation') }}
+              </span>
+
+            </th>
+
+            <th
+              class="sortable"
+              (click)="sortEmployees('joiningDate')">
+
+              Joining Date
+
+              <span>
+                {{ getSortIcon('joiningDate') }}
+              </span>
+
+            </th>
+
+            <th>
+              Actions
+            </th>
+
+          </tr>
+
+        </thead>
+
+
+        <tbody>
+
+          <tr
+            *ngFor="
+              let employee of paginatedEmployees;
+              trackBy: trackByEmployeeId
+            ">
+
+            <td>
+              <span class="employee-id">
+                #{{ employee.id }}
+              </span>
+            </td>
+
+            <td>
+              <strong>
+                {{ employee.fname }}
+              </strong>
+            </td>
+
+            <td>
+              {{ employee.lname }}
+            </td>
+
+            <td>
+              {{ employee.email }}
+            </td>
+
+            <td class="salary-cell">
+              ₹{{ employee.salary | number:'1.0-0' }}
+            </td>
+
+            <td>
+              <span class="department-badge">
+                {{ employee.department }}
+              </span>
+            </td>
+
+            <td>
+              {{ employee.designation }}
+            </td>
+
+            <td>
+              {{ employee.joiningDate }}
+            </td>
+
+            <td>
+
+              <div class="table-actions">
+
+                <button
+                  type="button"
+                  class="edit-button"
+                  (click)="editEmployee(employee)"
+                  [disabled]="isLoading">
+
+                  Edit
+
+                </button>
+
+                <button
+                  type="button"
+                  class="delete-button"
+                  (click)="
+                    deleteEmployee(employee.id!)
+                  "
+                  [disabled]="isLoading">
+
+                  Delete
+
+                </button>
+
+              </div>
+
+            </td>
+
+          </tr>
+
+
+          <!-- Empty state -->
+
+          <tr
+            *ngIf="
+              filteredEmployees.length === 0 &&
+              !isLoading
+            ">
+
+            <td
+              colspan="9"
+              class="empty-state">
+
+              <div class="empty-icon">
+                📋
+              </div>
+
+              <h3>
+                No employees found
+              </h3>
+
+              <p>
+                Try changing your search
+                or add a new employee.
+              </p>
+
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+
+    <!-- ==========================================
+         PAGINATION
+         ========================================== -->
+
+    <div
+      class="pagination-container"
+      *ngIf="
+        filteredEmployees.length > 0
+      ">
+
+
+      <div class="pagination-info">
+
+        Showing
+        <strong>{{ startItem }}</strong>
+        -
+        <strong>{{ endItem }}</strong>
+        of
+        <strong>{{ filteredEmployees.length }}</strong>
+
+      </div>
+
+
+      <div class="pagination">
+
+        <button
+          type="button"
+          class="page-button"
+          [disabled]="currentPage === 1"
+          (click)="previousPage()">
+
+          ← Previous
+
+        </button>
+
+
+        <button
+          type="button"
+          class="page-button"
+          *ngFor="
+            let page of pageNumbers
+          "
+          [class.active-page]="
+            currentPage === page
+          "
+          (click)="goToPage(page)">
+
+          {{ page }}
+
+        </button>
+
+
+        <button
+          type="button"
+          class="page-button"
+          [disabled]="
+            currentPage === totalPages
+          "
+          (click)="nextPage()">
+
+          Next →
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
